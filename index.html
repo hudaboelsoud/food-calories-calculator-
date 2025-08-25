@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>احسب سعرات أكلك برعاية دكتور هدى أبو السعود</title>
+  <style>
+    :root{
+      --blue:#2563eb;      /* أزرق */
+      --blue-600:#1d4ed8;
+      --pink:#ec4899;      /* بمبي */
+      --pink-600:#db2777;
+      --bg:#f8fafc;        /* أبيض مُزرق */
+      --card:#ffffff;      /* أبيض */
+      --text:#0f172a;      /* رمادي داكن */
+      --muted:#64748b;     /* رمادي نصي */
+      --ring:#93c5fd;      /* ظلال أزرق فاتح */
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0; font-family:"Cairo", system-ui, -apple-system, Segoe UI, Roboto, "Noto Kufi Arabic", Tahoma, Arial, sans-serif;
+      background: radial-gradient(1200px 800px at 80% -10%, rgba(37,99,235,.10), transparent 60%),
+                  radial-gradient(1000px 700px at -10% 110%, rgba(236,72,153,.10), transparent 50%),
+                  var(--bg);
+      color:var(--text);
+      min-height:100vh;
+      display:flex; align-items:center; justify-content:center; padding:24px;
+    }
+    .app{
+      width:100%; max-width:960px;
+    }
+    .brand{
+      text-align:center; margin-bottom:22px;
+    }
+    .title{
+      font-weight:800; font-size:clamp(24px,4.5vw,40px); line-height:1.2; 
+      background: linear-gradient(90deg, var(--blue), var(--pink));
+      -webkit-background-clip:text; background-clip:text; color:transparent;
+      margin:0 0 4px 0;
+    }
+    .subtitle{color:var(--muted); font-size:14px}
+    .card{
+      background:var(--card); border:1px solid #e5e7eb; border-radius:22px; 
+      box-shadow: 0 10px 30px rgba(37,99,235,0.07), 0 6px 16px rgba(236,72,153,0.05);
+      overflow:hidden;
+    }
+    .card-header{
+      padding:18px 22px; background:linear-gradient(90deg, rgba(37,99,235,.06), rgba(236,72,153,.06));
+      border-bottom:1px solid #eef2ff;
+    }
+    .card-header h2{margin:0; font-size:18px}
+    .card-body{padding:22px}
+    .grid{display:grid; gap:16px}
+    @media (min-width:720px){
+      .grid{grid-template-columns: 1.2fr .8fr}
+    }
+    label{display:block; font-size:14px; color:var(--muted); margin-bottom:8px}
+    input[type="text"], input[type="number"], textarea, .output{
+      width:100%; border:1.5px solid #e5e7eb; border-radius:14px; padding:14px 16px; font-size:16px; 
+      transition: border-color .2s, box-shadow .2s;
+      background:#fff;
+    }
+    input:focus, textarea:focus{
+      outline:none; border-color:var(--blue); 
+      box-shadow:0 0 0 4px rgba(37,99,235,.12), 0 0 0 2px rgba(236,72,153,.06);
+    }
+    .controls{display:flex; gap:10px; align-items:end}
+    .btn{
+      appearance:none; border:none; cursor:pointer; 
+      padding:14px 18px; border-radius:14px; font-size:16px; font-weight:700; 
+      color:#fff; background: linear-gradient(135deg, var(--blue), var(--pink));
+      box-shadow: 0 12px 20px rgba(37,99,235,.20);
+      transition: transform .05s ease, box-shadow .2s ease, filter .2s ease;
+      white-space:nowrap;
+    }
+    .btn:hover{filter:saturate(1.05)}
+    .btn:active{transform: translateY(1px)}
+
+    .helper{font-size:12px; color:var(--muted); margin-top:6px}
+
+    .pill{
+      display:inline-flex; align-items:center; gap:8px; padding:8px 12px; border-radius:999px; 
+      font-size:12px; font-weight:700; color:#0b1220; background: #fdf2f8; border:1px solid #fce7f3;
+    }
+    .pill .dot{width:8px; height:8px; border-radius:50%; background:var(--pink)}
+
+    .output{
+      min-height:140px; background:linear-gradient(180deg, #ffffff, #fbfdff);
+    }
+    .muted{color:var(--muted)}
+    .footer{padding:14px 22px; border-top:1px solid #eef2ff; display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap}
+    .credits{font-size:12px; color:var(--muted)}
+    .tag{font-size:12px; color:#075985; background:#e0f2fe; border:1px solid #bae6fd; padding:6px 10px; border-radius:999px}
+
+    .chips{display:flex; gap:8px; flex-wrap:wrap}
+  </style>
+</head>
+<body>
+  <div class="app">
+    <div class="brand">
+      <h1 class="title">احسب سعرات أكلك</h1>
+      <div class="subtitle">برعاية <strong>دكتور هدى أبو السعود</strong></div>
+    </div>
+
+    <div class="card" role="region" aria-label="حاسبة السعرات">
+      <div class="card-header">
+        <h2>أدخل البيانات واحصل على السعرات والنصيحة الغذائية</h2>
+      </div>
+      <div class="card-body">
+        <div class="grid">
+          <!-- العمود الأيسر: مدخلات -->
+          <div class="inputs">
+            <div class="field">
+              <label for="food">نوع الطعام</label>
+              <input id="food" list="foods" type="text" placeholder="مثال: تفاح، دجاج مشوي، رز مطبوخ..." />
+              <datalist id="foods"></datalist>
+              <div class="helper">اختر من القائمة أو اكتب اسم الطعام بنفسك.</div>
+            </div>
+
+            <div class="field" style="margin-top:14px">
+              <label for="grams">الكمية بالجرام</label>
+              <div class="controls">
+                <input id="grams" type="number" inputmode="decimal" min="1" step="1" placeholder="مثال: 100" />
+                <button class="btn" id="calcBtn">احسب النتيجة</button>
+              </div>
+              <div class="helper">تلميح: 1 كوب رز مطبوخ ≈ 150 جم، ثمرة تفاح متوسطة ≈ 180 جم.</div>
+            </div>
+
+            <div class="chips" style="margin-top:14px">
+              <span class="pill"><span class="dot"></span> الأزرق × البمبي = شغف + صحة</span>
+            </div>
+          </div>
+
+          <!-- العمود الأيمن: المخرجات -->
+          <div>
+            <label for="result">النتيجة</label>
+            <div id="result" class="output" aria-live="polite"></div>
+          </div>
+        </div>
+      </div>
+      <div class="footer">
+        <div class="credits">تذكير: القيم تقريبية لكل 100 جم وقد تختلف حسب طريقة التحضير والماركة.</div>
+        <div class="tag">💙🤍💗 تصميم أزرق/أبيض/بمبي</div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // قاعدة بيانات مبسطة: سعرات لكل 100 جم + فيتامينات + تصنيف
+    const FOOD_DB = [
+      {name:"تفاح", kcal:52, vitamins:["C","K","B6"], type:"fruit", fiber:true, protein:false},
+      {name:"موز", kcal:89, vitamins:["B6","C","بوتاسيوم"], type:"fruit", fiber:true},
+      {name:"برتقال", kcal:47, vitamins:["C","فولات"], type:"fruit", fiber:true},
+      {name:"عنب", kcal:69, vitamins:["C","K"], type:"fruit", fiber:true},
+      {name:"بطيخ", kcal:30, vitamins:["A","C"], type:"fruit", fiber:true},
+      {name:"أفوكادو", kcal:160, vitamins:["E","K","B5","فولات"], type:"fruit", fat:true, fiber:true},
+      {name:"خيار", kcal:15, vitamins:["K"], type:"veg", fiber:true},
+      {name:"طماطم", kcal:18, vitamins:["C","A","K"], type:"veg", fiber:true},
+      {name:"بطاطا مسلوقة", kcal:87, vitamins:["C","B6","بوتاسيوم"], type:"carb", fiber:true},
+      {name:"بطاطا حلوة", kcal:86, vitamins:["A","C","B6"], type:"carb", fiber:true},
+      {name:"رز مطبوخ", kcal:130, vitamins:["B1","B3","فولات"], type:"carb"},
+      {name:"شوفان جاف", kcal:389, vitamins:["B1","B5","فولات"], type:"carb", fiber:true},
+      {name:"خبز أبيض", kcal:265, vitamins:["B1","B3","فولات"], type:"carb"},
+      {name:"عدس مطبوخ", kcal:116, vitamins:["فولات","B1","B5"], type:"protein", fiber:true},
+      {name:"حمص مسلوق", kcal:164, vitamins:["فولات","B6"], type:"protein", fiber:true},
+      {name:"فاصوليا بيضاء مطبوخة", kcal:139, vitamins:["فولات","B1"], type:"protein", fiber:true},
+      {name:"صدر دجاج مطهي", kcal:165, vitamins:["B3","B6","B12"], type:"protein"},
+      {name:"لحم بقري قليل الدهن", kcal:217, vitamins:["B12","B3","B6","حديد"], type:"protein"},
+      {name:"تونة معلبة في الماء", kcal:132, vitamins:["D","B3","B12"], type:"protein", omega:true},
+      {name:"سلمون", kcal:208, vitamins:["D","B12","B3"], type:"protein", omega:true},
+      {name:"بيض مسلوق", kcal:155, vitamins:["A","D","B12","كولين"], type:"protein"},
+      {name:"لبن قليل الدسم", kcal:50, vitamins:["D","B12","كالسيوم"], type:"dairy"},
+      {name:"زبادي عادي", kcal:59, vitamins:["B12","كالسيوم"], type:"dairy"},
+      {name:"جبن قليل الدسم", kcal:200, vitamins:["B12","كالسيوم"], type:"dairy"},
+      {name:"لوز", kcal:579, vitamins:["E","B2","مغنيسيوم"], type:"nut", fat:true, fiber:true},
+      {name:"جوز", kcal:654, vitamins:["E","B6","مغنيسيوم"], type:"nut", fat:true, omega:true},
+      {name:"تمر", kcal:282, vitamins:["B6","بوتاسيوم"], type:"sweet", fiber:true},
+      {name:"زيت زيتون", kcal:884, vitamins:["E","K"], type:"fat", fat:true},
+      {name:"شوكولاتة داكنة 70%", kcal:600, vitamins:["E","مغنيسيوم","حديد"], type:"sweet", fat:true},
+      {name:"شعرية/مكرونة مطبوخة", kcal:157, vitamins:["B1","B3"], type:"carb"},
+      {name:"شعير مطبوخ", kcal:123, vitamins:["B1","B3","فولات"], type:"carb", fiber:true},
+      {name:"كيناوا مطبوخة", kcal:120, vitamins:["فولات","B6"], type:"carb", fiber:true}
+    ];
+
+    // تعبئة قائمة الاقتراحات
+    const dataList = document.getElementById('foods');
+    FOOD_DB.forEach(f => {
+      const opt = document.createElement('option');
+      opt.value = f.name; dataList.appendChild(opt);
+    });
+
+    const foodInput = document.getElementById('food');
+    const gramsInput = document.getElementById('grams');
+    const resultBox = document.getElementById('result');
+    const calcBtn = document.getElementById('calcBtn');
+
+    function findFood(query){
+      if(!query) return null;
+      // تطابق مباشر أولاً
+      let item = FOOD_DB.find(f => f.name === query.trim());
+      if(item) return item;
+      // تطابق جزئي غير حساس لحالة الأحرف/التشكيل البسيط
+      const q = query.trim().replace(/[\u064B-\u0652]/g, '').toLowerCase();
+      const norm = s => s.replace(/[\u064B-\u0652]/g, '').toLowerCase();
+      item = FOOD_DB.find(f => norm(f.name).includes(q));
+      return item || null;
+    }
+
+    function formatVitamins(arr){
+      if(!arr || !arr.length) return 'بدون بيانات فيتامينات محددة';
+      return arr.join('، ');
+    }
+
+    function adviceFor(item, grams, kcal){
+      // كثافة سعرية لكل 100 جم
+      const density = item.kcal; 
+      // قواعد بسيطة للنصيحة
+      let verdict = '';
+      if(density < 100){
+        verdict = 'ملائم لخسارة الوزن بوجه عام (كثافة سعرية منخفضة).';
+      } else if(density <= 200){
+        verdict = 'معتدل السعرات — يمكن إدخاله في الدايت حسب الكمية والتوازن.';
+      } else {
+        verdict = 'عالٍ في السعرات — قد يزيد الوزن إن أُخذت كميات كبيرة.';
+      }
+
+      // تعديلات حسب النوع
+      if(item.type === 'protein'){
+        verdict += ' غني بالبروتين الذي يزيد الشبع ويدعم فقدان الدهون مع التمرين.';
+      }
+      if(item.fiber){
+        verdict += ' يحتوي على ألياف تساعد على الشبع وتنظيم الهضم.';
+      }
+      if(item.fat){
+        verdict += ' يحتوي على دهون مفيدة لكن احذر الكميات لأنها ترفع السعرات.';
+      }
+      if(item.omega){
+        verdict += ' مصدر جيد لأوميجا‑3 الداعمة لصحة القلب.';
+      }
+
+      // تعليق على الكمية
+      if(kcal >= 300){
+        verdict += ' هذه الحصة مرتفعة السعرات نسبيًا؛ فكر في تقليل الكمية أو موازنتها مع خضار/بروتين خفيف.';
+      } else if(kcal <= 150){
+        verdict += ' هذه حصة خفيفة السعرات ويمكن استخدامها كوجبة/سناك في خطط إنقاص الوزن.';
+      }
+
+      return verdict;
+    }
+
+    function renderResult(text){
+      resultBox.innerHTML = text;
+    }
+
+    function formatNumber(n){
+      return n.toLocaleString('ar-EG', {maximumFractionDigits: 1});
+    }
+
+    function onCalc(){
+      const foodName = foodInput.value.trim();
+      const grams = Number(gramsInput.value);
+      if(!foodName){
+        renderResult('<p class="muted">من فضلك أدخل <strong>نوع الطعام</strong>.</p>');
+        foodInput.focus(); return;
+      }
+      if(!grams || grams <= 0){
+        renderResult('<p class="muted">من فضلك أدخل <strong>الكمية بالجرام</strong> (قيمة موجبة).</p>');
+        gramsInput.focus(); return;
+      }
+
+      const food = findFood(foodName);
+      if(!food){
+        renderResult(`
+          <div>
+            <p>لم أجد <strong>${foodName}</strong> في القاعدة المختصرة.</p>
+            <p class="muted">جرّب اسمًا آخر أو اختر من القائمة. أو استخدم تقديرًا تقريبيًا: كثير من الأطعمة المطهية تتراوح بين 80–200 سعرة/100جم.</p>
+          </div>
+        `);
+        return;
+      }
+
+      const kcal = (food.kcal * grams) / 100;
+      const vitamins = formatVitamins(food.vitamins);
+      const verdict = adviceFor(food, grams, kcal);
+
+      renderResult(`
+        <div style="display:grid; gap:10px">
+          <div style="display:flex; gap:8px; flex-wrap:wrap">
+            <span class="tag">${food.name}</span>
+            <span class="tag">${formatNumber(grams)} جم</span>
+            <span class="tag">${formatNumber(kcal)} سعرة حرارية</span>
+          </div>
+          <div>الفيتامينات/المعادن البارزة: <strong>${vitamins}</strong></div>
+          <div>${verdict}</div>
+        </div>
+      `);
+    }
+
+    calcBtn.addEventListener('click', onCalc);
+    // تفعيل Enter للحساب بسرعة
+    [foodInput, gramsInput].forEach(el => el.addEventListener('keydown', e => {
+      if(e.key === 'Enter') onCalc();
+    }));
+
+    // قيم افتراضية لطيفة للتجربة
+    foodInput.value = 'تفاح';
+    gramsInput.value = 150;
+    onCalc();
+  </script>
+</body>
+</html>
